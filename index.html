@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Marinho Materiais e Terraplanagem | Areia, Pedra e Terraplanagem em Curitiba e Paranaguá</title>
-<meta name="description" content="Fornecimento de areia, pedra, pó de pedra e aterro, limpeza de terrenos e terraplanagem para construtoras e empreiteiras em Curitiba, Paranaguá e região.">
+<meta name="description" content="Fornecimento de areia, pedra, pó de pedra e aterro, limpeza de terrenos, terraplanagem e locação de máquinas e equipamentos para construtoras e empreiteiras em Curitiba, Paranaguá e região.">
 <link rel="icon" type="image/png" href="assets/logo-icon-navy.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -114,6 +114,14 @@
   .svc li::before{content:"";flex:none;width:18px;height:18px;margin-top:1px;border-radius:50%;background:var(--amber) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230A1426' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/11px no-repeat}
   .svc .bg-num{position:absolute;right:-10px;bottom:-60px;font-family:"Barlow Condensed";font-weight:800;font-size:300px;line-height:1;opacity:.06;pointer-events:none}
   .svc.light .bg-num{opacity:.05}
+  .svc.wide{grid-column:1/-1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;background:var(--amber);color:var(--ink)}
+  .svc.wide .ico{background:var(--ink);color:var(--amber)}
+  .svc.wide p{opacity:.85}
+  .svc.wide ul{margin-top:0}
+  .svc.wide li::before{background-color:var(--ink);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F5A524' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E")}
+  .svc.wide .btn{margin-top:26px;background:var(--ink);color:#fff;align-self:flex-start}
+  .svc.wide .btn:hover{background:var(--navy)}
+  .svc.wide .bg-num{opacity:.08}
 
   /* POR QUE */
   .why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
@@ -183,7 +191,7 @@
   /* RESPONSIVE */
   @media (max-width:1020px){
     .grid-4{grid-template-columns:1fr 1fr}
-    .svc-grid,.quote-box{grid-template-columns:1fr}
+    .svc-grid,.quote-box,.svc.wide{grid-template-columns:1fr}
     .why-grid{grid-template-columns:1fr 1fr}
     .steps{grid-template-columns:1fr 1fr;gap:40px 0}
     .steps::before{display:none}
@@ -246,6 +254,7 @@
       <span class="tag"><i style="background:var(--dust)"></i>Pó de pedra</span>
       <span class="tag"><i style="background:var(--earth)"></i>Aterro</span>
       <span class="tag"><i style="background:var(--amber)"></i>Terraplanagem</span>
+      <span class="tag"><i style="background:#fff"></i>Locação de máquinas</span>
     </div>
   </div>
   <div class="scroll-hint"><span></span>role</div>
@@ -253,8 +262,8 @@
 
 <div class="marquee" aria-hidden="true">
   <div class="marquee-track">
-    <span>Areia</span><span>Pedra britada</span><span>Pó de pedra</span><span>Aterro</span><span>Limpeza de terrenos</span><span>Terraplanagem</span>
-    <span>Areia</span><span>Pedra britada</span><span>Pó de pedra</span><span>Aterro</span><span>Limpeza de terrenos</span><span>Terraplanagem</span>
+    <span>Areia</span><span>Pedra britada</span><span>Pó de pedra</span><span>Aterro</span><span>Limpeza de terrenos</span><span>Terraplanagem</span><span>Locação de máquinas</span>
+    <span>Areia</span><span>Pedra britada</span><span>Pó de pedra</span><span>Aterro</span><span>Limpeza de terrenos</span><span>Terraplanagem</span><span>Locação de máquinas</span>
   </div>
 </div>
 
@@ -299,7 +308,7 @@
   <div class="wrap">
     <div class="sec-head reveal">
       <h2>Terreno pronto <em>para construir</em></h2>
-      <p>Da vegetação ao platô nivelado: preparamos a área para que sua equipe comece a obra no prazo.</p>
+      <p>Da limpeza do lote ao platô nivelado: preparamos a área e fornecemos as máquinas para a sua equipe começar a obra no prazo.</p>
     </div>
     <div class="svc-grid">
       <div class="svc dark reveal">
@@ -319,13 +328,27 @@
         <div>
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V12"/><path d="M12 12c-4 0-6-3-6-6 3 0 6 2 6 6z"/><path d="M12 15c3 0 5-2 5-5-3 0-5 2-5 5z"/><path d="M4 22h16"/></svg></div>
           <h3>Limpeza de terrenos</h3>
-          <p>Remoção de vegetação, entulho e resíduos para liberar o lote, com carga e transporte do material retirado.</p>
+          <p>Remoção de entulho e resíduos para liberar o lote, com carga e transporte do material retirado.</p>
         </div>
         <ul>
-          <li>Roçada e destoca</li><li>Remoção de entulho</li>
-          <li>Raspagem superficial</li><li>Carga e transporte</li>
+          <li>Remoção de entulho</li><li>Raspagem superficial</li>
+          <li>Carga e transporte</li>
         </ul>
         <span class="bg-num">02</span>
+      </div>
+      <div class="svc wide reveal">
+        <div>
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></div>
+          <h3>Locação de máquinas e equipamentos</h3>
+          <p>Máquinas e equipamentos para a sua obra, pelo período que o cronograma pedir. Consulte disponibilidade e condições.</p>
+          <a href="#orcamento" class="btn">Consultar disponibilidade
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+        <ul>
+          <li>Escavadeira</li><li>Caminhão caçamba</li>
+          <li>Locação para obras e loteamentos</li><li>Atendimento a construtoras e empreiteiras</li>
+        </ul>
+        <span class="bg-num">03</span>
       </div>
     </div>
   </div>
@@ -393,6 +416,7 @@
             <label class="chip"><input type="checkbox" value="Aterro"><span>Aterro</span></label>
             <label class="chip"><input type="checkbox" value="Limpeza de terreno"><span>Limpeza de terreno</span></label>
             <label class="chip"><input type="checkbox" value="Terraplanagem"><span>Terraplanagem</span></label>
+            <label class="chip"><input type="checkbox" value="Locação de máquinas"><span>Locação de máquinas</span></label>
           </div>
         </div>
         <div><label for="f-vol">Volume estimado</label><input id="f-vol" placeholder="Ex.: 3 caminhões, 60 m³"></div>
@@ -412,7 +436,7 @@
       <a href="#topo"><img class="foot-logo" src="assets/logo-full-white.png" alt="Marinho Materiais e Terraplanagem"></a>
       <div class="foot-links">
         <div><h5>Materiais</h5><a href="#materiais">Areia</a><a href="#materiais">Pedra</a><a href="#materiais">Pó de pedra</a><a href="#materiais">Aterro</a></div>
-        <div><h5>Serviços</h5><a href="#servicos">Terraplanagem</a><a href="#servicos">Limpeza de terrenos</a></div>
+        <div><h5>Serviços</h5><a href="#servicos">Terraplanagem</a><a href="#servicos">Limpeza de terrenos</a><a href="#servicos">Locação de máquinas</a></div>
         <div><h5>Contato</h5><a href="#" class="js-wa">WhatsApp</a><a href="https://www.facebook.com/share/1E4NwBNdQD/" target="_blank" rel="noopener">Facebook</a><a href="#orcamento">Orçamento</a></div>
       </div>
     </div>
