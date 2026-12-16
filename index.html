@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marinho Materiais e Terraplanagem | Areia, Pedra e Terraplanagem em Curitiba e Paranaguá</title>
+<meta name="description" content="Fornecimento de areia, pedra, pó de pedra e aterro, limpeza de terrenos e terraplanagem para construtoras e empreiteiras em Curitiba, Paranaguá e região.">
+<link rel="icon" type="image/png" href="assets/logo-icon-navy.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@600;700&family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#13294B; --navy-2:#0B1A33; --navy-3:#1E3A66;
+    --amber:#F5A524; --amber-2:#FFC457;
+    --sand:#D9B77E; --stone:#8B8F96; --dust:#C9C6BF; --earth:#7A5233;
+    --ink:#0A1426; --paper:#F3F2EE; --muted:#8C99AE;
+    --radius:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Inter,system-ui,sans-serif;background:var(--navy-2);color:#fff;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  .wrap{width:min(1200px,92vw);margin:0 auto}
+  h1,h2,h3,.display{font-family:"Barlow Condensed",Impact,sans-serif;text-transform:uppercase;letter-spacing:.01em;line-height:.95}
+
+  /* NAV */
+  nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,backdrop-filter .3s,border-color .3s;border-bottom:1px solid transparent}
+  nav.scrolled{background:rgba(11,26,51,.78);backdrop-filter:blur(14px);border-color:rgba(255,255,255,.08)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand{gap:14px}
+  .brand-icon{height:44px;width:auto;flex:none;filter:drop-shadow(0 2px 8px rgba(0,0,0,.35))}
+  .brand-text{display:flex;flex-direction:column;line-height:1;padding-left:14px;border-left:1px solid rgba(255,255,255,.18)}
+  .brand b{font-family:Barlow,sans-serif;font-weight:700;font-size:24px;letter-spacing:.02em}
+  .brand small{display:block;font-family:Barlow,sans-serif;font-weight:600;font-size:9.5px;letter-spacing:.14em;color:var(--amber);text-transform:uppercase;margin-top:4px}
+  .foot-logo{width:230px;height:auto;opacity:.95}
+  .nav-links{display:flex;gap:30px;font-size:14px;font-weight:500;color:#cfd7e4}
+  .nav-links a:hover{color:var(--amber)}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:999px;font-weight:600;font-size:15px;transition:transform .2s,box-shadow .2s,background .2s;cursor:pointer;border:0}
+  .btn-amber{background:var(--amber);color:var(--ink);box-shadow:0 10px 30px -10px rgba(245,165,36,.7)}
+  .btn-amber:hover{transform:translateY(-2px);background:var(--amber-2);box-shadow:0 16px 40px -10px rgba(245,165,36,.8)}
+  .btn-ghost{border:1px solid rgba(255,255,255,.25);color:#fff;background:rgba(255,255,255,.04);backdrop-filter:blur(6px)}
+  .btn-ghost:hover{border-color:var(--amber);color:var(--amber)}
+  .btn svg{width:18px;height:18px}
+  .nav-cta{padding:11px 20px;font-size:14px}
+  .burger{display:none;background:none;border:0;color:#fff;cursor:pointer}
+
+  /* HERO */
+  .hero{position:relative;height:100vh;min-height:680px;overflow:hidden}
+  #scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .hero::after{content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(90deg,rgba(11,26,51,.92) 0%,rgba(11,26,51,.55) 40%,rgba(11,26,51,0) 70%),
+               linear-gradient(0deg,var(--navy-2) 0%,rgba(11,26,51,0) 25%)}
+  .hero-content{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:center;padding-top:96px;padding-bottom:70px;pointer-events:none}
+  .hero-content > *{pointer-events:auto}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--amber)}
+  .eyebrow::before{content:"";width:28px;height:2px;background:var(--amber)}
+  .hero h1{font-size:clamp(52px,8.4vw,124px);margin:22px 0 24px;max-width:780px}
+  .hero h1 .outline{color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.9)}
+  .hero h1 .amber{color:var(--amber)}
+  .hero p.lead{font-size:clamp(16px,1.4vw,19px);line-height:1.6;color:#c4cede;max-width:520px;margin-bottom:36px}
+  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
+  .hero-tags{display:flex;gap:10px;flex-wrap:wrap;margin-top:46px}
+  .tag{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);display:flex;align-items:center;gap:8px}
+  .tag i{width:9px;height:9px;border-radius:50%;display:inline-block}
+  .scroll-hint{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);z-index:3;font-size:11px;letter-spacing:.25em;color:var(--muted);text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:10px}
+  .scroll-hint span{width:22px;height:36px;border:2px solid rgba(255,255,255,.35);border-radius:12px;position:relative}
+  .scroll-hint span::after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;border-radius:2px;background:var(--amber);transform:translateX(-50%);animation:wheel 1.6s infinite}
+  @keyframes wheel{0%{opacity:0;transform:translate(-50%,0)}30%{opacity:1}100%{opacity:0;transform:translate(-50%,12px)}}
+
+  /* MARQUEE */
+  .marquee{background:var(--amber);color:var(--ink);overflow:hidden;padding:18px 0;transform:rotate(-1.5deg) scale(1.03);margin:-10px 0 0;position:relative;z-index:4}
+  .marquee-track{display:flex;gap:48px;white-space:nowrap;animation:marq 28s linear infinite;font-family:"Barlow Condensed";font-weight:800;font-size:30px;text-transform:uppercase}
+  .marquee-track span{display:flex;align-items:center;gap:48px}
+  .marquee-track span::after{content:"◆";font-size:16px}
+  @keyframes marq{to{transform:translateX(-50%)}}
+
+  /* SECTIONS */
+  section{position:relative;padding:130px 0}
+  .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:64px;flex-wrap:wrap}
+  .sec-head h2{font-size:clamp(42px,5.4vw,78px);max-width:720px}
+  .sec-head h2 em{font-style:normal;color:var(--amber)}
+  .sec-head p{max-width:400px;color:#b2bdcf;line-height:1.65}
+
+  /* MATERIAIS */
+  .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;perspective:1200px}
+  .mat{position:relative;border-radius:var(--radius);padding:26px;min-height:420px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;
+       background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.1);
+       transform-style:preserve-3d;transition:transform .15s ease-out,border-color .3s}
+  .mat:hover{border-color:rgba(245,165,36,.5)}
+  .mat canvas{position:absolute;inset:0 0 auto 0;width:100%;height:62%;}
+  .mat .num{position:absolute;top:22px;left:26px;font-family:"Barlow Condensed";font-size:14px;letter-spacing:.2em;color:var(--muted)}
+  .mat h3{font-size:40px;margin-bottom:10px;transform:translateZ(40px)}
+  .mat p{font-size:14px;line-height:1.55;color:#b2bdcf;transform:translateZ(25px)}
+  .mat ul{list-style:none;margin-top:14px;display:flex;flex-wrap:wrap;gap:6px;transform:translateZ(20px)}
+  .mat li{font-size:11px;font-weight:600;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.07);color:#dbe2ee}
+  .mat .swatch{position:absolute;right:22px;top:22px;width:14px;height:14px;border-radius:50%;box-shadow:0 0 0 4px rgba(255,255,255,.06)}
+
+  /* SERVIÇOS */
+  .services{background:var(--paper);color:var(--ink)}
+  .services .sec-head p{color:#4a5568}
+  .svc-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:22px}
+  .svc{border-radius:24px;padding:44px;position:relative;overflow:hidden;min-height:440px;display:flex;flex-direction:column;justify-content:space-between}
+  .svc.dark{background:var(--navy);color:#fff}
+  .svc.light{background:#fff;border:1px solid #e4e2da}
+  .svc .ico{width:64px;height:64px;border-radius:16px;display:grid;place-items:center;background:var(--amber);color:var(--ink)}
+  .svc .ico svg{width:34px;height:34px}
+  .svc h3{font-size:54px;margin:26px 0 14px}
+  .svc p{line-height:1.65;max-width:460px;opacity:.8}
+  .svc ul{list-style:none;margin-top:26px;display:grid;grid-template-columns:1fr 1fr;gap:12px 20px}
+  .svc li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;font-weight:500}
+  .svc li::before{content:"";flex:none;width:18px;height:18px;margin-top:1px;border-radius:50%;background:var(--amber) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230A1426' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/11px no-repeat}
+  .svc .bg-num{position:absolute;right:-10px;bottom:-60px;font-family:"Barlow Condensed";font-weight:800;font-size:300px;line-height:1;opacity:.06;pointer-events:none}
+  .svc.light .bg-num{opacity:.05}
+
+  /* POR QUE */
+  .why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .why{padding:34px;border-radius:var(--radius);background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);transition:transform .3s,background .3s}
+  .why:hover{transform:translateY(-6px);background:rgba(255,255,255,.07)}
+  .why .ico{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:rgba(245,165,36,.12);color:var(--amber);margin-bottom:22px}
+  .why .ico svg{width:26px;height:26px}
+  .why h4{font-size:19px;margin-bottom:10px}
+  .why p{font-size:14.5px;line-height:1.6;color:#aab5c8}
+
+  /* PROCESSO */
+  .process{background:linear-gradient(180deg,var(--navy-2),var(--navy))}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative;counter-reset:s}
+  .steps::before{content:"";position:absolute;top:34px;left:6%;right:6%;height:2px;background:repeating-linear-gradient(90deg,var(--amber) 0 12px,transparent 12px 22px);opacity:.6}
+  .step{padding:0 22px;position:relative}
+  .step .dot{width:70px;height:70px;border-radius:50%;background:var(--navy-2);border:2px solid var(--amber);display:grid;place-items:center;font-family:"Barlow Condensed";font-size:30px;font-weight:800;color:var(--amber);margin-bottom:26px;position:relative;z-index:1}
+  .step h4{font-size:20px;margin-bottom:10px}
+  .step p{font-size:14.5px;line-height:1.6;color:#aab5c8}
+
+  /* ORÇAMENTO */
+  .quote{padding:120px 0}
+  .quote-box{display:grid;grid-template-columns:1fr 1.1fr;border-radius:28px;overflow:hidden;background:var(--paper);color:var(--ink)}
+  .quote-side{background:var(--amber);padding:56px;position:relative;overflow:hidden}
+  .quote-side h2{font-size:clamp(44px,4.6vw,68px)}
+  .quote-side p{margin:22px 0 34px;line-height:1.65;max-width:380px}
+  .contact-line{display:flex;align-items:center;gap:14px;margin-bottom:16px;font-weight:600}
+  .contact-line .ci{width:44px;height:44px;border-radius:12px;background:var(--ink);color:var(--amber);display:grid;place-items:center;flex:none}
+  .contact-line .ci svg{width:20px;height:20px}
+  .contact-line small{display:block;font-weight:500;opacity:.7;font-size:12px}
+  .quote-side .truck{position:absolute;right:-40px;bottom:-30px;width:300px;opacity:.13}
+  form{padding:56px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  form .full{grid-column:1/-1}
+  label{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5b6577;display:block;margin-bottom:7px}
+  input,select,textarea{width:100%;padding:14px 16px;border-radius:12px;border:1.5px solid #dcd9cf;background:#fff;font:inherit;font-size:15px;color:var(--ink);transition:border-color .2s,box-shadow .2s}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 4px rgba(19,41,75,.1)}
+  textarea{resize:vertical;min-height:96px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{margin:0;text-transform:none;letter-spacing:0;color:var(--ink)}
+  .chip input{display:none}
+  .chip span{display:inline-block;padding:10px 16px;border-radius:999px;border:1.5px solid #dcd9cf;font-size:14px;font-weight:600;cursor:pointer;transition:all .2s;background:#fff}
+  .chip input:checked + span{background:var(--navy);border-color:var(--navy);color:#fff}
+  form .btn{justify-content:center;background:var(--navy);color:#fff;padding:18px}
+  form .btn:hover{background:var(--navy-3);transform:translateY(-2px)}
+  .form-note{font-size:12px;color:#6b7383;text-align:center}
+
+  /* FOOTER */
+  footer{border-top:1px solid rgba(255,255,255,.08);padding:60px 0 40px;color:#9aa6ba;font-size:14px}
+  .foot{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;align-items:flex-start}
+  .foot-links{display:flex;gap:60px;flex-wrap:wrap}
+  .foot-links h5{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#fff;margin-bottom:14px}
+  .foot-links a{display:block;margin-bottom:9px}
+  .foot-links a:hover{color:var(--amber)}
+  .copy{margin-top:50px;padding-top:24px;border-top:1px solid rgba(255,255,255,.06);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:13px}
+
+  /* WHATSAPP FAB */
+  .fab{position:fixed;right:24px;bottom:24px;z-index:60;width:62px;height:62px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 12px 30px -8px rgba(37,211,102,.7);transition:transform .2s}
+  .fab:hover{transform:scale(1.08)}
+  .fab svg{width:32px;height:32px;fill:#fff}
+  .fab::before{content:"";position:absolute;inset:0;border-radius:50%;background:#25D366;animation:pulse 2.2s infinite;z-index:-1}
+  @keyframes pulse{0%{transform:scale(1);opacity:.6}100%{transform:scale(1.7);opacity:0}}
+
+  /* REVEAL */
+  .reveal{opacity:0;transform:translateY(40px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  .d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
+
+  /* RESPONSIVE */
+  @media (max-width:1020px){
+    .grid-4{grid-template-columns:1fr 1fr}
+    .svc-grid,.quote-box{grid-template-columns:1fr}
+    .why-grid{grid-template-columns:1fr 1fr}
+    .steps{grid-template-columns:1fr 1fr;gap:40px 0}
+    .steps::before{display:none}
+  }
+  @media (max-width:720px){
+    .nav-links,.nav-cta{display:none}
+    .burger{display:block}
+    nav.open .nav-links{display:flex;flex-direction:column;position:absolute;top:76px;left:0;right:0;background:var(--navy-2);padding:24px 6vw;gap:18px;border-bottom:1px solid rgba(255,255,255,.1)}
+    .hero::after{background:linear-gradient(0deg,rgba(11,26,51,.95) 10%,rgba(11,26,51,.5) 60%,rgba(11,26,51,.3) 100%)}
+    .hero-content{justify-content:flex-end;padding-bottom:110px}
+    .brand-icon{height:30px}.brand-text{padding-left:10px}.brand b{font-size:20px}.brand small{font-size:8px;letter-spacing:.1em}
+    .grid-4,.why-grid,.steps{grid-template-columns:1fr}
+    .svc{padding:30px}.svc h3{font-size:42px}.svc ul{grid-template-columns:1fr}
+    form,.quote-side{padding:32px}
+    form{grid-template-columns:1fr}
+    section{padding:90px 0}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="wrap">
+    <a href="#topo" class="brand" aria-label="Marinho Materiais e Terraplanagem">
+      <img class="brand-icon" src="assets/logo-icon-white.png" alt="">
+      <div class="brand-text"><b>MARINHO</b><small>Materiais e Terraplanagem</small></div>
+    </a>
+    <div class="nav-links">
+      <a href="#materiais">Materiais</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#diferenciais">Diferenciais</a>
+      <a href="#processo">Como funciona</a>
+      <a href="#orcamento">Contato</a>
+    </div>
+    <a href="#orcamento" class="btn btn-amber nav-cta">Solicitar orçamento</a>
+    <button class="burger" aria-label="Menu" onclick="document.getElementById('nav').classList.toggle('open')">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO 3D -->
+<header class="hero" id="topo">
+  <canvas id="scene"></canvas>
+  <div class="wrap hero-content">
+    <h1>Base <span class="outline">sólida</span><br>para a sua <span class="amber">obra</span></h1>
+    <p class="lead">Areia, pedra, pó de pedra e aterro entregues no canteiro — além de limpeza de terrenos e terraplanagem para construtoras e empreiteiras que não podem parar.</p>
+    <div class="hero-ctas">
+      <a href="#orcamento" class="btn btn-amber">Solicitar orçamento
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a href="#" class="btn btn-ghost js-wa">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.1-4.7-4-4.9-4.2-.1-.2-1.2-1.6-1.2-3s.7-2.2 1-2.5c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>
+        Falar no WhatsApp</a>
+    </div>
+    <div class="hero-tags">
+      <span class="tag"><i style="background:var(--sand)"></i>Areia</span>
+      <span class="tag"><i style="background:var(--stone)"></i>Pedra</span>
+      <span class="tag"><i style="background:var(--dust)"></i>Pó de pedra</span>
+      <span class="tag"><i style="background:var(--earth)"></i>Aterro</span>
+      <span class="tag"><i style="background:var(--amber)"></i>Terraplanagem</span>
+    </div>
+  </div>
+  <div class="scroll-hint"><span></span>role</div>
+</header>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Areia</span><span>Pedra britada</span><span>Pó de pedra</span><span>Aterro</span><span>Limpeza de terrenos</span><span>Terraplanagem</span>
+    <span>Areia</span><span>Pedra britada</span><span>Pó de pedra</span><span>Aterro</span><span>Limpeza de terrenos</span><span>Terraplanagem</span>
+  </div>
+</div>
+
+<!-- MATERIAIS -->
+<section id="materiais">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>Matéria-prima <em>no ritmo</em> do seu cronograma</h2>
+      <p>Agregados para concreto, contrapiso, assentamento, base e regularização. Fornecimento por caminhão para obras de pequeno a grande porte.</p>
+    </div>
+    <div class="grid-4">
+      <article class="mat reveal" data-pile="sand">
+        <canvas></canvas><span class="num">01</span><span class="swatch" style="background:var(--sand)"></span>
+        <h3>Areia</h3>
+        <p>Areia fina, média e grossa para argamassa, reboco, concreto e assentamento.</p>
+        <ul><li>Fina</li><li>Média</li><li>Grossa</li></ul>
+      </article>
+      <article class="mat reveal d1" data-pile="stone">
+        <canvas></canvas><span class="num">02</span><span class="swatch" style="background:var(--stone)"></span>
+        <h3>Pedra</h3>
+        <p>Pedra britada em diferentes granulometrias para concreto estrutural, drenagem e base.</p>
+        <ul><li>Brita 0</li><li>Brita 1</li><li>Brita 2</li></ul>
+      </article>
+      <article class="mat reveal d2" data-pile="dust">
+        <canvas></canvas><span class="num">03</span><span class="swatch" style="background:var(--dust)"></span>
+        <h3>Pó de pedra</h3>
+        <p>Ideal para assentamento de pisos intertravados, contrapiso e estabilização de base.</p>
+        <ul><li>Intertravado</li><li>Contrapiso</li><li>Base</li></ul>
+      </article>
+      <article class="mat reveal d3" data-pile="earth">
+        <canvas></canvas><span class="num">04</span><span class="swatch" style="background:var(--earth)"></span>
+        <h3>Aterro</h3>
+        <p>Terra para aterro, nivelamento e elevação de cota em lotes, galpões e loteamentos.</p>
+        <ul><li>Nivelamento</li><li>Elevação de cota</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- SERVIÇOS -->
+<section class="services" id="servicos">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>Terreno pronto <em>para construir</em></h2>
+      <p>Da vegetação ao platô nivelado: preparamos a área para que sua equipe comece a obra no prazo.</p>
+    </div>
+    <div class="svc-grid">
+      <div class="svc dark reveal">
+        <div>
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20h20"/><path d="M5 20v-4h6l2-4h4l2 4v4"/><circle cx="8" cy="20" r="0"/><path d="M13 12 9 5 4 7l2 4"/></svg></div>
+          <h3>Terraplanagem</h3>
+          <p>Corte, aterro e compactação para deixar o terreno no nível de projeto, com máquinas e caminhões para movimentação de terra.</p>
+        </div>
+        <ul>
+          <li>Corte e aterro</li><li>Nivelamento de platôs</li>
+          <li>Compactação de solo</li><li>Abertura de vias e acessos</li>
+          <li>Bota-fora de material</li><li>Preparação para fundação</li>
+        </ul>
+        <span class="bg-num">01</span>
+      </div>
+      <div class="svc light reveal d1">
+        <div>
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V12"/><path d="M12 12c-4 0-6-3-6-6 3 0 6 2 6 6z"/><path d="M12 15c3 0 5-2 5-5-3 0-5 2-5 5z"/><path d="M4 22h16"/></svg></div>
+          <h3>Limpeza de terrenos</h3>
+          <p>Remoção de vegetação, entulho e resíduos para liberar o lote, com carga e transporte do material retirado.</p>
+        </div>
+        <ul>
+          <li>Roçada e destoca</li><li>Remoção de entulho</li>
+          <li>Raspagem superficial</li><li>Carga e transporte</li>
+        </ul>
+        <span class="bg-num">02</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIFERENCIAIS -->
+<section id="diferenciais">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>Feito para quem <em>constrói em escala</em></h2>
+      <p>Atendemos construtoras e empreiteiras que precisam de um parceiro de abastecimento previsível, não de um fornecedor eventual.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></div>
+        <h4>Entregas programadas</h4><p>Combine volumes e datas conforme as etapas da obra e receba no canteiro sem pausar a equipe.</p></div>
+      <div class="why reveal d1"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1 16V6h13v10M14 9h4l4 4v3h-8"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg></div>
+        <h4>Frota e máquinas</h4><p>Caminhões caçamba e escavadeira para fornecer material e executar o serviço com um único contato.</p></div>
+      <div class="why reveal d2"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></div>
+        <h4>Atendimento B2B</h4><p>Orçamento formal, condições para pedidos recorrentes e acompanhamento direto com a sua equipe de compras.</p></div>
+      <div class="why reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="m3 7 9 5 9-5M12 12v10"/></svg></div>
+        <h4>Material e serviço juntos</h4><p>Limpe, nivele e abasteça o terreno com o mesmo fornecedor — menos fornecedores para coordenar.</p></div>
+      <div class="why reveal d1"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+        <h4>Resposta rápida</h4><p>Peça pelo WhatsApp e receba retorno com disponibilidade e prazo de entrega.</p></div>
+      <div class="why reveal d2"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+        <h4>Curitiba, Paranaguá e região</h4><p>Atendemos obras na capital, no litoral e nos municípios vizinhos, com entrega direta do ponto de carga até o canteiro.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESSO -->
+<section class="process" id="processo">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>Do pedido <em>ao canteiro</em></h2>
+      <p>Um fluxo simples para a sua equipe de compras e engenharia.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><div class="dot">1</div><h4>Solicitação</h4><p>Envie material, volume, endereço da obra e data desejada.</p></div>
+      <div class="step reveal d1"><div class="dot">2</div><h4>Orçamento</h4><p>Retornamos com valores, disponibilidade e condições comerciais.</p></div>
+      <div class="step reveal d2"><div class="dot">3</div><h4>Programação</h4><p>Agendamos as entregas ou a mobilização das máquinas.</p></div>
+      <div class="step reveal d3"><div class="dot">4</div><h4>Execução</h4><p>Material descarregado ou serviço concluído no prazo combinado.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ORÇAMENTO -->
+<section class="quote" id="orcamento">
+  <div class="wrap">
+    <div class="quote-box reveal">
+      <div class="quote-side">
+        <h2>Peça seu orçamento</h2>
+        <p>Preencha os dados ao lado e a sua solicitação abre direto no nosso WhatsApp, pronta para enviar.</p>
+        <a href="#" class="contact-line js-wa"><span class="ci"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg></span><span><small>WhatsApp</small><span class="js-phone">(41) 99643-5707</span></span></a>
+        <a href="https://www.facebook.com/share/1E4NwBNdQD/" target="_blank" rel="noopener" class="contact-line"><span class="ci"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H8v4h2v8h4v-8h3l1-4h-4V8z"/></svg></span><span><small>Facebook</small>Marinho Terraplanagem e Materiais</span></a>
+        <svg class="truck" viewBox="0 0 64 40" fill="#0A1426"><path d="M2 8h34v22H2zM36 14h14l10 10v6H36z"/><circle cx="12" cy="32" r="6"/><circle cx="48" cy="32" r="6"/></svg>
+      </div>
+      <form id="quoteForm">
+        <div><label for="f-nome">Nome</label><input id="f-nome" required placeholder="Seu nome"></div>
+        <div><label for="f-emp">Empresa</label><input id="f-emp" required placeholder="Construtora / empreiteira"></div>
+        <div class="full"><label>O que você precisa?</label>
+          <div class="chips">
+            <label class="chip"><input type="checkbox" value="Areia"><span>Areia</span></label>
+            <label class="chip"><input type="checkbox" value="Pedra"><span>Pedra</span></label>
+            <label class="chip"><input type="checkbox" value="Pó de pedra"><span>Pó de pedra</span></label>
+            <label class="chip"><input type="checkbox" value="Aterro"><span>Aterro</span></label>
+            <label class="chip"><input type="checkbox" value="Limpeza de terreno"><span>Limpeza de terreno</span></label>
+            <label class="chip"><input type="checkbox" value="Terraplanagem"><span>Terraplanagem</span></label>
+          </div>
+        </div>
+        <div><label for="f-vol">Volume estimado</label><input id="f-vol" placeholder="Ex.: 3 caminhões, 60 m³"></div>
+        <div><label for="f-cid">Cidade / bairro da obra</label><input id="f-cid" placeholder="Local da entrega"></div>
+        <div class="full"><label for="f-msg">Detalhes</label><textarea id="f-msg" placeholder="Prazo, frequência de entregas, área do terreno..."></textarea></div>
+        <button class="btn full" type="submit">Enviar pelo WhatsApp
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="18" height="18"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <p class="form-note full">Seus dados são usados apenas para montar a mensagem de orçamento.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a href="#topo"><img class="foot-logo" src="assets/logo-full-white.png" alt="Marinho Materiais e Terraplanagem"></a>
+      <div class="foot-links">
+        <div><h5>Materiais</h5><a href="#materiais">Areia</a><a href="#materiais">Pedra</a><a href="#materiais">Pó de pedra</a><a href="#materiais">Aterro</a></div>
+        <div><h5>Serviços</h5><a href="#servicos">Terraplanagem</a><a href="#servicos">Limpeza de terrenos</a></div>
+        <div><h5>Contato</h5><a href="#" class="js-wa">WhatsApp</a><a href="https://www.facebook.com/share/1E4NwBNdQD/" target="_blank" rel="noopener">Facebook</a><a href="#orcamento">Orçamento</a></div>
+      </div>
+    </div>
+    <div class="copy"><span>© <span id="yr"></span> Marinho Materiais e Terraplanagem</span><span>Curitiba · Paranaguá e região — PR</span></div>
+  </div>
+</footer>
+
+<a href="#" class="fab js-wa" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.1-4.7-4-4.9-4.2-.1-.2-1.2-1.6-1.2-3s.7-2.2 1-2.5c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg></a>
+
+<script>
+  /* ====== CONFIGURE AQUI ====== */
+  // Número do WhatsApp com DDI + DDD, só dígitos. Ex.: "5511987654321"
+  const WHATSAPP = "5541996435707";
+  const PHONE_LABEL = "(41) 99643-5707";
+  /* ============================ */
+
+  const waLink = (msg) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
+  document.querySelectorAll('.js-wa').forEach(a=>{
+    a.href = waLink('Olá! Gostaria de um orçamento com a Marinho Materiais e Terraplanagem.');
+    a.target = '_blank'; a.rel = 'noopener';
+  });
+  document.querySelectorAll('.js-phone').forEach(e=>e.textContent = PHONE_LABEL);
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  document.getElementById('quoteForm').addEventListener('submit', e=>{
+    e.preventDefault();
+    const v = id => document.getElementById(id).value.trim();
+    const itens = [...document.querySelectorAll('.chip input:checked')].map(i=>i.value).join(', ') || '—';
+    const msg = `*Solicitação de orçamento*\nNome: ${v('f-nome')}\nEmpresa: ${v('f-emp')}\nItens: ${itens}\nVolume: ${v('f-vol')||'—'}\nLocal da obra: ${v('f-cid')||'—'}\nDetalhes: ${v('f-msg')||'—'}`;
+    window.open(waLink(msg), '_blank', 'noopener');
+  });
+
+  // nav + reveal
+  const nav = document.getElementById('nav');
+  addEventListener('scroll', ()=> nav.classList.toggle('scrolled', scrollY > 40), {passive:true});
+  document.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
+  const io = new IntersectionObserver(es=>es.forEach(en=>{ if(en.isIntersecting){en.target.classList.add('in'); io.unobserve(en.target);} }),{threshold:.15});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // tilt 3D nos cards
+  document.querySelectorAll('.mat').forEach(card=>{
+    card.addEventListener('mousemove', e=>{
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left)/r.width - .5, y = (e.clientY - r.top)/r.height - .5;
+      card.style.transform = `rotateY(${x*14}deg) rotateX(${-y*14}deg) translateZ(0)`;
+    });
+    card.addEventListener('mouseleave', ()=> card.style.transform = '');
+  });
+</script>
+
+<script src="assets/vendor/three.min.js"></script>
+<script>
+(function(){
+if(!window.THREE) return;
+
+const NAVY = 0x13294B, AMBER = 0xF5A524;
+const COLORS = { sand:0xD9B77E, stone:0x8B8F96, dust:0xC9C6BF, earth:0x7A5233 };
+
+/* ---------- helpers ---------- */
+function hash(x, y){ const s = Math.sin(x*127.1 + y*311.7)*43758.5453; return s - Math.floor(s); }
+function noise(x, y){
+  const ix=Math.floor(x), iy=Math.floor(y), fx=x-ix, fy=y-iy;
+  const u=fx*fx*(3-2*fx), v=fy*fy*(3-2*fy);
+  const a=hash(ix,iy), b=hash(ix+1,iy), c=hash(ix,iy+1), d=hash(ix+1,iy+1);
+  return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v;
+}
+function fbm(x,y){ let f=0, a=.5; for(let i=0;i<4;i++){ f+=a*noise(x,y); x*=2.03; y*=2.03; a*=.5; } return f; }
+
+function makePile(color, radius=3, height=2.2, seg=48, rough=.18){
+  const geo = new THREE.ConeGeometry(radius, height, seg, 14, true);
+  const pos = geo.attributes.position, v = new THREE.Vector3();
+  const base = new THREE.Color(color), cols = [];
+  for(let i=0;i<pos.count;i++){
+    v.fromBufferAttribute(pos,i);
+    const t = (v.y + height/2)/height;          // 0 base .. 1 topo
+    const ang = Math.atan2(v.z, v.x);
+    const n = fbm(Math.cos(ang)*2+5, v.y*1.5+Math.sin(ang)*2);
+    // perfil côncavo, mais natural
+    const r = Math.sqrt(v.x*v.x+v.z*v.z);
+    if(r>0.001){ const k = (1 + (n-.5)*rough*2) * (1 - .12*Math.sin(t*Math.PI)); v.x*=k; v.z*=k; }
+    v.y += (n-.5)*rough*(1-t)*1.2;
+    if(t>.98){ v.y -= .25; }                     // topo arredondado
+    pos.setXYZ(i, v.x, v.y, v.z);
+    const c = base.clone().offsetHSL(0, 0, (n-.5)*.12 - (1-t)*.05);
+    cols.push(c.r,c.g,c.b);
+  }
+  geo.setAttribute('color', new THREE.Float32BufferAttribute(cols,3));
+  geo.computeVertexNormals();
+  const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ vertexColors:true, roughness:1, flatShading:true }));
+  m.position.y = height/2 - .05;
+  m.castShadow = m.receiveShadow = true;
+  const g = new THREE.Group(); g.add(m);
+  // pedrinhas na base
+  const pebGeo = new THREE.DodecahedronGeometry(.12, 0);
+  const pebMat = new THREE.MeshStandardMaterial({ color: base.clone().offsetHSL(0,0,-.08), roughness:1, flatShading:true });
+  const peb = new THREE.InstancedMesh(pebGeo, pebMat, 60), d = new THREE.Object3D();
+  for(let i=0;i<60;i++){
+    const a = Math.random()*Math.PI*2, rr = radius*(.85+Math.random()*.35);
+    d.position.set(Math.cos(a)*rr, .04, Math.sin(a)*rr);
+    d.rotation.set(Math.random()*3,Math.random()*3,0);
+    const s = .5+Math.random()*1.1; d.scale.set(s,s*.7,s); d.updateMatrix(); peb.setMatrixAt(i,d.matrix);
+  }
+  peb.castShadow = true; g.add(peb);
+  return g;
+}
+
+function box(w,h,d,color,opts={}){
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w,h,d), new THREE.MeshStandardMaterial({ color, roughness:.55, metalness:.25, ...opts }));
+  m.castShadow = m.receiveShadow = true; return m;
+}
+function cyl(r,h,color,seg=20){
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,seg), new THREE.MeshStandardMaterial({ color, roughness:.8 }));
+  m.castShadow = true; return m;
+}
+
+/* ---------- escavadeira ---------- */
+function makeExcavator(){
+  const g = new THREE.Group();
+  // esteiras
+  for(const z of [-1.05,1.05]){
+    const track = new THREE.Group();
+    const body = box(4.2,.75,.7,0x1b1f27,{metalness:.1,roughness:.9}); body.position.y=.4; track.add(body);
+    for(const x of [-2.1,2.1]){ const c = cyl(.375,.7,0x1b1f27); c.rotation.x=Math.PI/2; c.position.set(x,.4,0); track.add(c); }
+    for(let i=-1.6;i<=1.6;i+=.8){ const w = cyl(.22,.74,0x3a3f4a,14); w.rotation.x=Math.PI/2; w.position.set(i,.35,0); track.add(w); }
+    track.position.z = z; g.add(track);
+  }
+  // giro
+  const turret = new THREE.Group(); turret.position.y = .95; g.add(turret);
+  const base = box(3.4,.9,2.4,NAVY); base.position.set(-.3,.45,0); turret.add(base);
+  const cw = box(.9,1.1,2.4,0x0d1d38); cw.position.set(-1.9,.6,0); turret.add(cw);
+  const stripe = box(3.42,.12,2.42,AMBER); stripe.position.set(-.3,.85,0); turret.add(stripe);
+  const cab = box(1.3,1.4,1.1,NAVY); cab.position.set(.75,1.6,.62); turret.add(cab);
+  const glass = box(.05,.95,.9,0x9fc4e8,{metalness:.9,roughness:.1,transparent:true,opacity:.75}); glass.position.set(1.41,1.7,.62); turret.add(glass);
+  const glass2 = box(1.0,.85,.05,0x9fc4e8,{metalness:.9,roughness:.1,transparent:true,opacity:.7}); glass2.position.set(.8,1.72,1.18); turret.add(glass2);
+  const exhaust = cyl(.07,.6,0x222222); exhaust.position.set(-1.2,1.2,-.7); turret.add(exhaust);
+
+  // lança
+  const boomPivot = new THREE.Group(); boomPivot.position.set(.9,.9,-.25); turret.add(boomPivot);
+  const boom = box(3.6,.42,.42,AMBER); boom.position.set(1.8,0,0); boomPivot.add(boom);
+  const arm1Pivot = new THREE.Group(); arm1Pivot.position.set(3.55,0,0); boomPivot.add(arm1Pivot);
+  const arm = box(2.6,.34,.34,AMBER); arm.position.set(1.3,0,0); arm1Pivot.add(arm);
+  const bucketPivot = new THREE.Group(); bucketPivot.position.set(2.55,0,0); arm1Pivot.add(bucketPivot);
+  const bucket = new THREE.Group(); bucketPivot.add(bucket);
+  const bb = box(.8,.12,.8,0x2a2e36); bb.position.set(.3,-.35,0); bucket.add(bb);
+  const bk = box(.12,.75,.8,0x2a2e36); bk.position.set(-.05,-.05,0); bucket.add(bk);
+  for(const z of [-.4,.4]){ const s = box(.8,.75,.06,0x2a2e36); s.position.set(.3,-.05,z); bucket.add(s); }
+  for(let i=-.3;i<=.31;i+=.2){ const t = box(.2,.06,.08,0x9aa0a8); t.position.set(.78,-.37,i); bucket.add(t); }
+  // pistão
+  const piston = cyl(.08,1.8,0xc8ccd2,10); piston.rotation.z = Math.PI/2.4; piston.position.set(1.3,.15,.3); turret.add(piston);
+
+  boomPivot.rotation.z = .55; arm1Pivot.rotation.z = -1.5; bucketPivot.rotation.z = -.4;
+  g.userData = { turret, boomPivot, arm1Pivot, bucketPivot };
+  return g;
+}
+
+/* ---------- caminhão caçamba ---------- */
+function makeTruck(loadColor){
+  const g = new THREE.Group();
+  const chassis = box(6,.35,1.9,0x1b1f27); chassis.position.y=.8; g.add(chassis);
+  const cab = box(1.7,1.7,2.1,NAVY); cab.position.set(2.35,1.75,0); g.add(cab);
+  const hood = box(.5,.9,2.1,NAVY); hood.position.set(3.4,1.35,0); g.add(hood);
+  const glass = box(.05,.75,1.8,0x9fc4e8,{metalness:.9,roughness:.1}); glass.position.set(3.21,2.15,0); g.add(glass);
+  const grill = box(.06,.5,1.4,0xd0d4da,{metalness:.8}); grill.position.set(3.66,1.25,0); g.add(grill);
+  const bumper = box(.15,.25,2.2,AMBER); bumper.position.set(3.7,.75,0); g.add(bumper);
+  const bed = new THREE.Group(); bed.position.set(-.8,1.05,0); g.add(bed);
+  const floor = box(4,.15,2.2,AMBER); floor.position.y=.05; bed.add(floor);
+  for(const z of [-1.05,1.05]){ const s = box(4,1.1,.1,AMBER); s.position.set(0,.6,z); bed.add(s);
+    for(let x=-1.6;x<=1.6;x+=.8){ const r = box(.08,1.12,.14,0xd88f14); r.position.set(x,.6,z); bed.add(r);} }
+  const back = box(.1,1.1,2.2,AMBER); back.position.set(-2,.6,0); bed.add(back);
+  const front = box(.1,1.4,2.2,AMBER); front.position.set(2,.75,0); bed.add(front);
+  const load = makePile(loadColor, 1.4, .9, 24, .1); load.scale.set(1.35,1,.72); load.position.set(0,.5,0); bed.add(load);
+  for(const x of [2.3,-1.2,-2.3]) for(const z of [-1,1]){
+    const w = cyl(.5,.42,0x15171c,22); w.rotation.x=Math.PI/2; w.position.set(x,.5,z); g.add(w);
+    const hub = cyl(.22,.44,0x8a9099,12); hub.rotation.x=Math.PI/2; hub.position.set(x,.5,z); g.add(hub);
+  }
+  return g;
+}
+
+/* ================= HERO ================= */
+const canvas = document.getElementById('scene');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias:true, alpha:false });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x0B1A33);
+scene.fog = new THREE.Fog(0x0B1A33, 28, 70);
+
+const camera = new THREE.PerspectiveCamera(38, 1, .1, 200);
+
+scene.add(new THREE.HemisphereLight(0xbcd3ff, 0x3a2a18, .65));
+const sun = new THREE.DirectionalLight(0xffe2b0, 2.4);
+sun.position.set(14, 22, 10); sun.castShadow = true;
+sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera, { left:-25, right:25, top:25, bottom:-25, near:1, far:80 });
+sun.shadow.bias = -.0005;
+scene.add(sun);
+const rim = new THREE.DirectionalLight(0x5b8cff, .9); rim.position.set(-15, 8, -12); scene.add(rim);
+
+// terreno
+const tGeo = new THREE.PlaneGeometry(120, 120, 160, 160); tGeo.rotateX(-Math.PI/2);
+{
+  const p = tGeo.attributes.position, cols = [], cA = new THREE.Color(0x6b4a2e), cB = new THREE.Color(0x8a6a44), cC = new THREE.Color(0x3d3020);
+  for(let i=0;i<p.count;i++){
+    const x=p.getX(i), z=p.getZ(i), d=Math.sqrt(x*x+z*z);
+    const flat = THREE.MathUtils.smoothstep(d, 14, 34);    // platô plano no centro
+    const h = (fbm(x*.06, z*.06)-.4)*6*flat + (fbm(x*.4,z*.4)-.5)*.18;
+    p.setY(i, h);
+    const n = fbm(x*.2+10, z*.2);
+    const c = cA.clone().lerp(cB, n).lerp(cC, flat*.5);
+    cols.push(c.r,c.g,c.b);
+  }
+  tGeo.setAttribute('color', new THREE.Float32BufferAttribute(cols,3));
+  tGeo.computeVertexNormals();
+}
+const terrain = new THREE.Mesh(tGeo, new THREE.MeshStandardMaterial({ vertexColors:true, roughness:1, flatShading:true }));
+terrain.receiveShadow = true; scene.add(terrain);
+
+// marcas de pneu / grade no platô
+const grid = new THREE.GridHelper(28, 28, 0xF5A524, 0xF5A524);
+grid.material.transparent = true; grid.material.opacity = .07; grid.position.y = .03; scene.add(grid);
+
+// pilhas
+const piles = [
+  { c:COLORS.sand,  x: 6.5, z:-5.5, r:3.2, h:2.6 },
+  { c:COLORS.stone, x: 11,  z:-1,   r:2.8, h:2.3 },
+  { c:COLORS.dust,  x: 9.5, z: 4.5, r:2.6, h:2.0 },
+  { c:COLORS.earth, x: 2.5, z:-9.5, r:3.6, h:2.9 },
+];
+piles.forEach(p=>{ const m = makePile(p.c, p.r, p.h); m.position.set(p.x,0,p.z); m.rotation.y = Math.random()*6; scene.add(m); });
+
+// escavadeira
+const exc = makeExcavator(); exc.position.set(2.5, 0, -3.2); exc.rotation.y = -.35; scene.add(exc);
+
+// caminhão em loop
+const truck = makeTruck(COLORS.sand); scene.add(truck);
+const truck2 = makeTruck(COLORS.stone); scene.add(truck2);
+const path = new THREE.CatmullRomCurve3([
+  new THREE.Vector3(-22,0,8), new THREE.Vector3(-6,0,7), new THREE.Vector3(4,0,5.5),
+  new THREE.Vector3(14,0,7.5), new THREE.Vector3(18,0,-2), new THREE.Vector3(14,0,-12),
+  new THREE.Vector3(0,0,-16), new THREE.Vector3(-14,0,-10), new THREE.Vector3(-22,0,0)
+], true, 'catmullrom', .5);
+// estrada
+{
+  const pts = path.getSpacedPoints(300);
+  const roadGeo = new THREE.BufferGeometry(), verts = [], idx = [];
+  pts.forEach((p,i)=>{
+    const t = path.getTangentAt(i/300), n = new THREE.Vector3(-t.z,0,t.x).multiplyScalar(1.7);
+    verts.push(p.x+n.x, .06, p.z+n.z, p.x-n.x, .06, p.z-n.z);
+    if(i<pts.length-1){ const a=i*2; idx.push(a,a+1,a+2, a+1,a+3,a+2); }
+  });
+  roadGeo.setAttribute('position', new THREE.Float32BufferAttribute(verts,3)); roadGeo.setIndex(idx); roadGeo.computeVertexNormals();
+  const road = new THREE.Mesh(roadGeo, new THREE.MeshStandardMaterial({ color:0x4d3a26, roughness:1 }));
+  road.receiveShadow = true; scene.add(road);
+}
+
+// cones de sinalização
+for(let i=0;i<7;i++){
+  const cg = new THREE.Group();
+  const c = new THREE.Mesh(new THREE.ConeGeometry(.22,.7,12), new THREE.MeshStandardMaterial({ color:0xff7a1a, roughness:.6 }));
+  c.position.y=.35; c.castShadow=true; cg.add(c);
+  const s = new THREE.Mesh(new THREE.CylinderGeometry(.13,.16,.12,12), new THREE.MeshStandardMaterial({ color:0xffffff })); s.position.y=.4; cg.add(s);
+  cg.position.set(-3 + i*1.4, 0, 2.6); scene.add(cg);
+}
+
+// poeira
+const dustCount = 900, dGeo = new THREE.BufferGeometry(), dPos = new Float32Array(dustCount*3), dSpd = new Float32Array(dustCount);
+for(let i=0;i<dustCount;i++){ dPos[i*3]=(Math.random()-.5)*50; dPos[i*3+1]=Math.random()*10; dPos[i*3+2]=(Math.random()-.5)*50; dSpd[i]=.2+Math.random()*.6; }
+dGeo.setAttribute('position', new THREE.BufferAttribute(dPos,3));
+const dust = new THREE.Points(dGeo, new THREE.PointsMaterial({ color:0xF5C77A, size:.07, transparent:true, opacity:.55, depthWrite:false }));
+scene.add(dust);
+
+// interação
+const mouse = { x:0, y:0, tx:0, ty:0 };
+addEventListener('pointermove', e=>{ mouse.tx = e.clientX/innerWidth - .5; mouse.ty = e.clientY/innerHeight - .5; }, {passive:true});
+
+function resize(){
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  renderer.setSize(w, h, false); camera.aspect = w/h;
+  camera.fov = w < 720 ? 52 : 38; camera.updateProjectionMatrix();
+}
+addEventListener('resize', resize); resize();
+
+const clock = new THREE.Clock();
+let heroVisible = true;
+new IntersectionObserver(([e])=> heroVisible = e.isIntersecting).observe(canvas);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function heroLoop(){
+  requestAnimationFrame(heroLoop);
+  if(!heroVisible) return;
+  const t = reduce ? 4 : clock.getElapsedTime();
+  mouse.x += (mouse.tx - mouse.x)*.04; mouse.y += (mouse.ty - mouse.y)*.04;
+  const sc = Math.min(scrollY / innerHeight, 1);
+
+  // câmera orbital suave + parallax + scroll
+  const mobile = innerWidth < 720;
+  const ang = .55 + t*.03 + mouse.x*.35;
+  const rad = (mobile ? 30 : 24) - sc*6;
+  camera.position.set(Math.cos(ang)*rad - (mobile?0:4), 10 + mouse.y*-3 + sc*4, Math.sin(ang)*rad);
+  camera.lookAt(mobile ? 4 : 1.5, 1.2 - sc*2, -1.5);
+
+  // escavadeira cavando
+  const u = exc.userData, cyc = (Math.sin(t*.9)+1)/2;
+  u.turret.rotation.y = Math.sin(t*.45)*.9 - .3;
+  u.boomPivot.rotation.z = .25 + cyc*.55;
+  u.arm1Pivot.rotation.z = -1.85 + cyc*.75;
+  u.bucketPivot.rotation.z = -1.1 + cyc*1.1;
+
+  // caminhões
+  [[truck, 0], [truck2, .5]].forEach(([tr, off])=>{
+    const k = ((t*.018) + off) % 1;
+    const p = path.getPointAt(k), tg = path.getTangentAt(k);
+    tr.position.copy(p); tr.position.y = Math.sin(t*8+off*10)*.02;
+    tr.rotation.y = Math.atan2(-tg.z, tg.x);
+  });
+
+  // poeira subindo
+  const pa = dGeo.attributes.position.array;
+  for(let i=0;i<dustCount;i++){
+    pa[i*3+1] += dSpd[i]*.006; pa[i*3] += Math.sin(t+i)*.002 + .003;
+    if(pa[i*3+1] > 10){ pa[i*3+1] = 0; pa[i*3] = (Math.random()-.5)*50; }
+  }
+  dGeo.attributes.position.needsUpdate = true;
+
+  renderer.render(scene, camera);
+}
+heroLoop();
+
+/* ============ MINI 3D NOS CARDS ============ */
+document.querySelectorAll('.mat').forEach(card=>{
+  const cv = card.querySelector('canvas'), kind = card.dataset.pile;
+  const r = new THREE.WebGLRenderer({ canvas:cv, antialias:true, alpha:true });
+  r.setPixelRatio(Math.min(devicePixelRatio,2)); r.outputColorSpace = THREE.SRGBColorSpace;
+  r.toneMapping = THREE.ACESFilmicToneMapping;
+  const s = new THREE.Scene(), cam = new THREE.PerspectiveCamera(32, 1, .1, 50);
+  cam.position.set(0, 3.2, 8.5); cam.lookAt(0, .9, 0);
+  s.add(new THREE.HemisphereLight(0xcfe0ff, 0x2a1c10, .9));
+  const l = new THREE.DirectionalLight(0xffe0b0, 2.2); l.position.set(4,6,5); s.add(l);
+  const l2 = new THREE.DirectionalLight(0xF5A524, .8); l2.position.set(-5,2,-3); s.add(l2);
+  const pile = makePile(COLORS[kind], 2.4, kind==='earth'?2.2:1.9, 56, kind==='stone'?.3:.15);
+  if(kind==='stone'){ // pedras maiores por cima
+    const rg = new THREE.DodecahedronGeometry(.18,0), rm = new THREE.MeshStandardMaterial({ color:0x9a9ea6, roughness:.9, flatShading:true });
+    const rocks = new THREE.InstancedMesh(rg, rm, 140), d = new THREE.Object3D();
+    for(let i=0;i<140;i++){ const a=Math.random()*6.28, h=Math.random(), rr=(1-h)*2.1;
+      d.position.set(Math.cos(a)*rr, h*1.75, Math.sin(a)*rr); d.rotation.set(Math.random()*3,Math.random()*3,Math.random()*3);
+      const sc=.6+Math.random()*.8; d.scale.set(sc,sc,sc); d.updateMatrix(); rocks.setMatrixAt(i,d.matrix); }
+    pile.add(rocks);
+  }
+  s.add(pile);
+  const ring = new THREE.Mesh(new THREE.RingGeometry(2.7, 2.75, 64), new THREE.MeshBasicMaterial({ color:0xF5A524, transparent:true, opacity:.5, side:THREE.DoubleSide }));
+  ring.rotation.x = -Math.PI/2; ring.position.y = .02; s.add(ring);
+
+  let hover = 0, target = 0, vis = false;
+  card.addEventListener('mouseenter', ()=> target = 1);
+  card.addEventListener('mouseleave', ()=> target = 0);
+  new IntersectionObserver(([e])=> vis = e.isIntersecting).observe(card);
+  function size(){ const w = cv.clientWidth, h = cv.clientHeight; r.setSize(w,h,false); cam.aspect = w/h; cam.updateProjectionMatrix(); }
+  addEventListener('resize', size); size();
+  const c = new THREE.Clock();
+  (function loop(){
+    requestAnimationFrame(loop); if(!vis) return;
+    const dt = c.getDelta(); hover += (target-hover)*.08;
+    pile.rotation.y += dt*(.25 + hover*1.2);
+    pile.position.y = Math.sin(c.elapsedTime*1.2)*.06 + hover*.25;
+    ring.scale.setScalar(1 + hover*.12); ring.material.opacity = .3 + hover*.5;
+    r.render(s, cam);
+  })();
+});
+})();
+</script>
+</body>
+</html>
