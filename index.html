@@ -61,10 +61,13 @@
    "telephone": "+55-41-99643-5707",
    "address": {
     "@type": "PostalAddress",
+    "streetAddress": "Rua Maneco Viana, 2165",
     "addressLocality": "Paranaguá",
     "addressRegion": "PR",
+    "postalCode": "83206-250",
     "addressCountry": "BR"
    },
+   "hasMap": "https://www.google.com/maps/search/?api=1&query=Rua+Maneco+Viana+2165+Paranagu%C3%A1+PR+83206-250",
    "areaServed": [
     {
      "@type": "City",
@@ -409,6 +412,7 @@
   .contact-line{display:flex;align-items:center;gap:14px;margin-bottom:14px;font-weight:600;font-size:16px;min-height:48px;position:relative;z-index:1}
   .contact-line .ci{width:44px;height:44px;border-radius:12px;background:var(--ink);color:var(--amber);display:grid;place-items:center;flex:none}
   .contact-line .ci svg{width:20px;height:20px}
+  .contact-line address{font-style:normal;line-height:1.35}
   .contact-line small{display:block;font-weight:500;opacity:.7;font-size:12px}
   .quote-side .truck{position:absolute;right:-30px;bottom:-24px;width:200px;opacity:.12;pointer-events:none}
   form{padding:28px 20px 32px;display:grid;grid-template-columns:1fr;gap:16px}
@@ -433,6 +437,7 @@
   .foot-links{display:grid;grid-template-columns:1fr 1fr;gap:28px 20px}
   .foot-links .foot-h{font-weight:700;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#fff;margin-bottom:10px}
   .foot-links a{display:block;padding:6px 0}
+  .foot-links > div:last-child{grid-column:1/-1}
   .copy{margin-top:36px;padding-top:20px;border-top:1px solid rgba(255,255,255,.06);display:flex;flex-direction:column;gap:6px;font-size:13px}
 
   /* BOTÃO WHATSAPP */
@@ -463,6 +468,7 @@
     .quote-side{padding:44px}
     form{grid-template-columns:1fr 1fr;padding:40px}
     .foot-links{grid-template-columns:repeat(3,auto);justify-content:start;gap:28px 60px}
+    .foot-links > div:last-child{grid-column:auto}
     .copy{flex-direction:row;justify-content:space-between}
     .d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
   }
@@ -785,6 +791,7 @@
         <h2>Peça seu orçamento</h2>
         <p>Preencha os dados ao lado e a sua solicitação abre direto no nosso WhatsApp, pronta para enviar.</p>
         <a href="#" class="contact-line js-wa"><span class="ci"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg></span><span><small>WhatsApp</small><span class="js-phone">(41) 99643-5707</span></span></a>
+        <a href="https://www.google.com/maps/search/?api=1&query=Rua+Maneco+Viana+2165+Paranagu%C3%A1+PR+83206-250" target="_blank" rel="noopener" class="contact-line"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span><span><small>Endereço</small><address>Rua Maneco Viana, 2165<br>Paranaguá - PR, 83206-250</address></span></a>
         <a href="https://www.facebook.com/share/1E4NwBNdQD/" target="_blank" rel="noopener" class="contact-line"><span class="ci"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H8v4h2v8h4v-8h3l1-4h-4V8z"/></svg></span><span><small>Facebook</small>Marinho Terraplanagem e Materiais</span></a>
         <svg class="truck" viewBox="0 0 64 40" fill="#0A1426"><path d="M2 8h34v22H2zM36 14h14l10 10v6H36z"/><circle cx="12" cy="32" r="6"/><circle cx="48" cy="32" r="6"/></svg>
       </div>
@@ -822,7 +829,7 @@
       <div class="foot-links">
         <div><p class="foot-h">Materiais</p><a href="#materiais">Areia</a><a href="#materiais">Pedra</a><a href="#materiais">Pó de pedra</a><a href="#materiais">Aterro</a></div>
         <div><p class="foot-h">Serviços</p><a href="#servicos">Terraplanagem</a><a href="#servicos">Limpeza de terrenos</a><a href="#servicos">Locação de máquinas</a></div>
-        <div><p class="foot-h">Contato</p><a href="#" class="js-wa">WhatsApp</a><a href="https://www.facebook.com/share/1E4NwBNdQD/" target="_blank" rel="noopener">Facebook</a><a href="#orcamento">Orçamento</a></div>
+        <div><p class="foot-h">Contato</p><a href="#" class="js-wa">WhatsApp (41) 99643-5707</a><a href="https://www.google.com/maps/search/?api=1&query=Rua+Maneco+Viana+2165+Paranagu%C3%A1+PR+83206-250" target="_blank" rel="noopener">Rua Maneco Viana, 2165<br>Paranaguá - PR, 83206-250</a><a href="https://www.facebook.com/share/1E4NwBNdQD/" target="_blank" rel="noopener">Facebook</a><a href="#orcamento">Orçamento</a></div>
       </div>
     </div>
     <div class="copy"><span>© <span id="yr"></span> Marinho Materiais e Terraplanagem</span><span>Paranaguá · Curitiba e região — PR</span></div>
